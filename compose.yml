@@ -1,0 +1,30 @@
+services:
+  android:
+    build: ./android
+    privileged: true
+    restart: unless-stopped
+    environment:
+      WIDTH: ${WIDTH:-1072}
+      HEIGHT: ${HEIGHT:-1448}
+      DPI: ${DPI:-300}
+    volumes:
+      - android-data:/data
+
+  inkcast:
+    build:
+      context: .
+      dockerfile: inkcast/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - android
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+      KOBO_TOKEN: ${KOBO_TOKEN:?set KOBO_TOKEN in .env}
+      APP: ${APP:?set APP in .env}
+      HEIGHT: ${HEIGHT:-1448}
+      ADB_ADDR: android:5555
+    ports:
+      - "${BIND:-127.0.0.1}:${PORT:-8080}:8080"
+
+volumes:
+  android-data:

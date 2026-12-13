@@ -1,0 +1,5 @@
+.env
+kobo/androidbridge.koplugin/config.lua
+dist/
+# Files a private build adds to inkcast.
+inkcast/private_*

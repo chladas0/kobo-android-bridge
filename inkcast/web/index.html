@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobo Android Bridge</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<style>
+  :root {
+    --paper: #E8E9E4;
+    --sheet: #F3F4F0;
+    --ink: #202326;
+    --graphite: #5E6368;
+    --rule: #CFD1CB;
+    --bezel: #2C2F33;
+    --stamp: #2F5BA8;
+    --ok: #3E7D5A;
+    --bad: #A8452F;
+    --serif: "Literata", Georgia, serif;
+    --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17191B;
+      --sheet: #202326;
+      --ink: #E6E7E3;
+      --graphite: #9A9F9A;
+      --rule: #34383C;
+      --stamp: #7FA2E3;
+      --ok: #7DBB95;
+      --bad: #E08A72;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--sans); }
+  :focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; gap: 12px; padding: 24px 32px 0; }
+  header img { width: 40px; height: 40px; }
+  header h1 { font: 600 26px/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
+
+  main { display: grid; grid-template-columns: auto 400px; gap: 40px; align-items: start; justify-content: center; padding: 28px 32px 48px; }
+  @media (max-width: 920px) { main { grid-template-columns: 1fr; justify-items: center; padding: 20px 16px 40px; } header { padding: 20px 16px 0; } }
+
+  /* The Kobo: a bezel with the page buttons on its right edge, holding the live screen. */
+  .kobo { position: relative; width: fit-content; background: var(--bezel); border-radius: 30px; padding: 22px 46px 22px 22px; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55); }
+  .kobo::before, .kobo::after { content: ""; position: absolute; right: 17px; width: 6px; height: 54px; border-radius: 3px; background: #4A4F55; }
+  .kobo::before { top: 38%; }
+  .kobo::after { top: calc(38% + 66px); }
+  #screen { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 210px); background: #fff; border-radius: 6px; cursor: pointer; touch-action: none; }
+  #screen:focus-visible { outline: 3px solid var(--stamp); outline-offset: 4px; }
+  @media (max-width: 920px) {
+    main > div { width: 100%; }
+    .kobo { width: 100%; padding: 14px 32px 14px 14px; border-radius: 22px; }
+    .kobo::before, .kobo::after { right: 11px; width: 5px; height: 40px; }
+    .kobo::after { top: calc(38% + 50px); }
+    #screen { width: 100%; max-height: none; }
+  }
+
+  /* Zero width, then full: the row follows the Kobo's width and never widens the column. */
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; width: 0; min-width: 100%; }
+
+  button { font: 700 15px/1 var(--sans); border-radius: 10px; padding: 11px 16px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--graphite); }
+  button.primary { background: var(--stamp); border-color: var(--stamp); color: #fff; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #10131A; } }
+  button:disabled { opacity: 0.55; cursor: progress; }
+
+  aside { display: flex; flex-direction: column; gap: 28px; width: 100%; }
+  section h2 { font: 600 19px/1.25 var(--serif); margin: 0 0 10px; }
+  section p { margin: 0 0 12px; color: var(--graphite); font-size: 15px; }
+  #gsf { margin-top: 16px; }
+  #gsf a { color: var(--stamp); }
+  #gsf code { color: var(--ink); user-select: all; }
+
+  .state { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .state li { display: flex; align-items: center; gap: 10px; }
+  .state li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--graphite); flex: none; }
+  .state li.yes::before { background: var(--ok); border-color: var(--ok); }
+  .state li.no::before { background: var(--bad); border-color: var(--bad); }
+
+  @media (prefers-reduced-motion: no-preference) { #screen { transition: outline-color 0.15s; } }
+</style>
+
+<header>
+  <img src="/static/logo.svg" alt="">
+  <h1>Kobo Android Bridge</h1>
+</header>
+
+<main>
+  <div>
+    <div class="kobo">
+      <canvas id="screen" width="1264" height="1680" tabindex="0" aria-label="Android screen: click to tap, drag to swipe, hold for a long press, type when selected"></canvas>
+    </div>
+    <div class="under">
+      <button data-key="back" title="Android back">Back</button>
+      <button data-key="home" title="Android home">Home</button>
+      <button data-app="launch">Open the app</button>
+    </div>
+  </div>
+
+  <aside>
+    <section>
+      <h2>State</h2>
+      <ul class="state">
+        <li id="st-ready">Android</li>
+        <li id="st-installed">App installed</li>
+        <li id="st-front">App on screen</li>
+      </ul>
+      <p id="gsf" hidden>Register this device ID at <a href="https://www.google.com/android/uncertified">google.com/android/uncertified</a> before you sign in to Play Store: <code id="gsf-id"></code></p>
+    </section>
+
+    <!-- panels -->
+  </aside>
+</main>
+
+<script>
+const screen = document.getElementById("screen"), ctx = screen.getContext("2d");
+let seq = "", busy = false;
+
+async function draw(res) {
+  if (res.status !== 200) return;
+  seq = res.headers.get("X-Seq") || seq;
+  const [w, h] = res.headers.get("X-Screen").split(",").map(Number);
+  if (screen.width !== w || screen.height !== h) { screen.width = w; screen.height = h; }
+  ctx.drawImage(await createImageBitmap(await res.blob()), 0, 0);
+}
+
+async function send(params) {
+  busy = true;
+  try { await draw(await fetch("/api/input?client=web&" + new URLSearchParams(params))); } finally { busy = false; }
+}
+
+async function poll() {
+  if (!busy && !document.hidden) {
+    try { await draw(await fetch("/api/frame?client=web&since=" + seq)); } catch {}
+  }
+  setTimeout(poll, 1000);
+}
+
+function point(e) {
+  const r = screen.getBoundingClientRect();
+  return { x: Math.round((e.clientX - r.left) * screen.width / r.width), y: Math.round((e.clientY - r.top) * screen.height / r.height) };
+}
+
+let down = null;
+screen.addEventListener("pointerdown", e => { screen.focus(); down = { ...point(e), t: performance.now() }; });
+screen.addEventListener("pointerup", e => {
+  if (!down) return;
+  const up = point(e), dt = performance.now() - down.t;
+  if (Math.hypot(up.x - down.x, up.y - down.y) > 20) send({ action: "swipe", x1: down.x, y1: down.y, x2: up.x, y2: up.y });
+  else send({ action: dt > 600 ? "hold" : "tap", x: down.x, y: down.y });
+  down = null;
+});
+
+// Typing while the screen is selected: letters are sent in small batches, editing keys one by one.
+let typed = "", typeTimer = null;
+function flush() {
+  if (typed) { const text = typed; typed = ""; send({ action: "text", text }); }
+}
+screen.addEventListener("keydown", e => {
+  const keys = { Backspace: "del", Enter: "enter", Tab: "tab" };
+  if (keys[e.key]) { e.preventDefault(); flush(); send({ action: "key", key: keys[e.key] }); return; }
+  if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    typed += e.key;
+    clearTimeout(typeTimer);
+    typeTimer = setTimeout(flush, 350);
+  }
+});
+
+document.querySelectorAll("[data-key]").forEach(b => b.onclick = () => send({ action: "key", key: b.dataset.key }));
+document.querySelectorAll("[data-app]").forEach(b => b.onclick = () => fetch("/api/app/" + b.dataset.app, { method: "POST" }));
+
+function mark(id, value) {
+  const el = document.getElementById(id);
+  el.classList.toggle("yes", value === true);
+  el.classList.toggle("no", value === false);
+}
+
+async function status() {
+  try {
+    const s = await (await fetch("/api/status")).json();
+    mark("st-ready", s.ready);
+    mark("st-installed", s.ready ? !!s.app_installed : null);
+    mark("st-front", s.ready ? s.foreground === s.app : null);
+    document.getElementById("st-ready").textContent = s.ready ? "Android is running" : "Android is starting";
+    document.getElementById("gsf-id").textContent = s.gsf_id || "";
+    document.getElementById("gsf").hidden = !s.gsf_id;
+  } catch {}
+  setTimeout(status, 5000);
+}
+
+status();
+poll();
+</script>
+</html>

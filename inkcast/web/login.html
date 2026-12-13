@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kobo Android Bridge</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<style>
+  :root { --paper: #E8E9E4; --sheet: #F3F4F0; --ink: #202326; --graphite: #5E6368; --rule: #CFD1CB; --stamp: #2F5BA8; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #17191B; --sheet: #202326; --ink: #E6E7E3; --graphite: #9A9F9A; --rule: #34383C; --stamp: #7FA2E3; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--paper); color: var(--ink); font: 16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+  form { width: min(340px, 100%); display: grid; gap: 14px; justify-items: start; }
+  img { width: 56px; height: 56px; }
+  h1 { font: 600 26px/1.15 "Literata", Georgia, serif; margin: 6px 0 0; letter-spacing: -0.01em; }
+  p { margin: 0; color: var(--graphite); font-size: 15px; }
+  input { width: 100%; font: 16px/1.2 inherit; padding: 12px; border-radius: 10px; border: 1.5px solid var(--rule); background: var(--sheet); color: var(--ink); }
+  input:focus { border-color: var(--stamp); outline: none; }
+  button { font: 700 15px/1 inherit; padding: 12px 18px; border-radius: 10px; border: 0; background: var(--stamp); color: #fff; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { button { color: #10131A; } }
+  button:focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
+</style>
+<form method="post" action="/login">
+  <img src="/static/logo.svg" alt="">
+  <h1>Kobo Android Bridge</h1>
+  <input name="token" type="password" placeholder="Admin token" aria-label="Admin token" autocomplete="current-password" autofocus required>
+  <button>Sign in</button>
+</form>
+</html>

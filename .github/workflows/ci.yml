@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  inkcast:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: inkcast
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: inkcast/go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  kobo-and-scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y --no-install-recommends luajit
+      - name: Lua syntax
+        run: for f in kobo/androidbridge.koplugin/*.lua; do luajit -bl "$f" >/dev/null || exit 1; done
+      - name: shellcheck
+        run: shellcheck host-setup.sh backup.sh restore.sh kobo/build.sh
+
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f inkcast/Dockerfile -t inkcast .
+

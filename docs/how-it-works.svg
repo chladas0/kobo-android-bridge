@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/>
+      <stop offset="1" stop-color="#10161f"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18202b"/>
+      <stop offset="1" stop-color="#121821"/>
+    </linearGradient>
+    <linearGradient id="glowIn" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7ee787" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#7ee787"/>
+      <stop offset="1" stop-color="#7ee787" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="glowOut" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#79c0ff" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#79c0ff"/>
+      <stop offset="1" stop-color="#79c0ff" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+    <marker id="in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7ee787"/></marker>
+    <marker id="out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#79c0ff"/></marker>
+    <marker id="adm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d2a8ff"/></marker>
+  </defs>
+
+  <rect width="1200" height="570" rx="20" fill="url(#bg)"/>
+  <circle cx="600" cy="200" r="150" fill="#1f6feb" opacity="0.10" filter="url(#soft)"/>
+
+  <text x="40" y="52" fill="#e6edf3" font-size="22" font-weight="700">kobo-android-bridge</text>
+  <text x="40" y="78" fill="#7d8590" font-size="14">An Android app on the server, its screen on the e-reader. The Kobo gets pixels, never the book file.</text>
+
+  <!-- Kobo -->
+  <rect x="40" y="110" width="250" height="270" rx="18" fill="url(#card)" stroke="#2a3441"/>
+  <rect x="113" y="132" width="104" height="146" rx="12" fill="#0b0f14" stroke="#8b949e" stroke-width="2"/>
+  <rect x="123" y="144" width="84" height="122" rx="3" fill="#e6edf3"/>
+  <g fill="#6e7681"><rect x="131" y="154" width="68" height="5" rx="2"/><rect x="131" y="165" width="62" height="5" rx="2"/><rect x="131" y="176" width="68" height="5" rx="2"/><rect x="131" y="187" width="48" height="5" rx="2"/><rect x="131" y="204" width="68" height="5" rx="2"/><rect x="131" y="215" width="64" height="5" rx="2"/><rect x="131" y="226" width="68" height="5" rx="2"/><rect x="131" y="237" width="42" height="5" rx="2"/></g>
+  <rect x="219" y="180" width="5" height="22" rx="2" fill="#8b949e"/><rect x="219" y="208" width="5" height="22" rx="2" fill="#8b949e"/>
+  <text x="165" y="312" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Kobo</text>
+  <text x="165" y="336" fill="#8b949e" font-size="13.5" text-anchor="middle">KOReader plugin</text>
+  <text x="165" y="356" fill="#8b949e" font-size="13.5" text-anchor="middle">one item in the Kobo menu</text>
+
+  <!-- inkcast -->
+  <rect x="475" y="110" width="250" height="270" rx="18" fill="url(#card)" stroke="#388bfd" stroke-opacity="0.55"/>
+  <rect x="566" y="134" width="68" height="68" rx="16" fill="#1f6feb" fill-opacity="0.18" stroke="#388bfd"/>
+  <text x="600" y="177" fill="#79c0ff" font-size="22" font-weight="700" text-anchor="middle">Go</text>
+  <text x="600" y="234" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">inkcast</text>
+  <g font-size="13" fill="#8b949e">
+    <circle cx="512" cy="263" r="3" fill="#79c0ff"/><text x="524" y="267">answers once the screen is still</text>
+    <circle cx="512" cy="289" r="3" fill="#79c0ff"/><text x="524" y="293">sends only the changed area</text>
+    <circle cx="512" cy="315" r="3" fill="#79c0ff"/><text x="524" y="319">16 grays, like the e-ink</text>
+    <circle cx="512" cy="341" r="3" fill="#79c0ff"/><text x="524" y="345">keeps the app in front</text>
+  </g>
+
+  <!-- Android -->
+  <rect x="910" y="110" width="250" height="270" rx="18" fill="url(#card)" stroke="#2a3441"/>
+  <rect x="995" y="128" width="80" height="154" rx="15" fill="#0b0f14" stroke="#8b949e" stroke-width="2"/>
+  <rect x="1003" y="142" width="64" height="124" rx="4" fill="#161b22"/>
+  <rect x="1018" y="170" width="34" height="34" rx="9" fill="#2ea043"/>
+  <path d="M1027 195l8-16 8 16" stroke="#0b0f14" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1012" y="218" width="46" height="5" rx="2" fill="#6e7681"/><rect x="1018" y="229" width="34" height="5" rx="2" fill="#6e7681"/>
+  <text x="1035" y="312" fill="#e6edf3" font-size="20" font-weight="600" text-anchor="middle">Android 13</text>
+  <text x="1035" y="336" fill="#8b949e" font-size="13.5" text-anchor="middle">redroid container</text>
+  <text x="1035" y="356" fill="#8b949e" font-size="13.5" text-anchor="middle">the app, unmodified</text>
+
+  <!-- input path -->
+  <rect x="300" y="166" width="165" height="4" rx="2" fill="url(#glowIn)"/>
+  <line x1="300" y1="168" x2="463" y2="168" stroke="#7ee787" stroke-width="2.5" marker-end="url(#in)"/>
+  <text x="382" y="152" fill="#7ee787" font-size="14" font-weight="600" text-anchor="middle">tap · swipe · keys</text>
+  <text x="382" y="194" fill="#7d8590" font-size="12" text-anchor="middle">one kept-open HTTPS link</text>
+  <line x1="735" y1="168" x2="898" y2="168" stroke="#7ee787" stroke-width="2.5" marker-end="url(#in)"/>
+  <text x="817" y="152" fill="#7ee787" font-size="14" font-weight="600" text-anchor="middle">uinput touches</text>
+
+  <!-- frame path -->
+  <line x1="898" y1="300" x2="737" y2="300" stroke="#79c0ff" stroke-width="2.5" marker-end="url(#out)"/>
+  <text x="817" y="284" fill="#79c0ff" font-size="14" font-weight="600" text-anchor="middle">screenrecord</text>
+  <text x="817" y="326" fill="#7d8590" font-size="12" text-anchor="middle">only when pixels change</text>
+  <rect x="300" y="298" width="165" height="4" rx="2" fill="url(#glowOut)"/>
+  <line x1="463" y1="300" x2="302" y2="300" stroke="#79c0ff" stroke-width="2.5" marker-end="url(#out)"/>
+  <text x="382" y="284" fill="#79c0ff" font-size="14" font-weight="600" text-anchor="middle">changed area as PNG</text>
+  <text x="382" y="326" fill="#7d8590" font-size="12" text-anchor="middle">rechecked after 0.6–3 s</text>
+
+  <!-- tokens -->
+  <rect x="40" y="398" width="250" height="34" rx="10" fill="#7ee787" fill-opacity="0.08" stroke="#7ee787" stroke-opacity="0.35"/>
+  <text x="165" y="420" fill="#7ee787" font-size="13" text-anchor="middle">KOBO_TOKEN · this app only</text>
+  <rect x="475" y="398" width="250" height="34" rx="10" fill="#d2a8ff" fill-opacity="0.08" stroke="#d2a8ff" stroke-opacity="0.35"/>
+  <text x="600" y="420" fill="#d2a8ff" font-size="13" text-anchor="middle">setup page · ADMIN_TOKEN</text>
+
+  <!-- timeline -->
+  <text x="40" y="482" fill="#e6edf3" font-size="15" font-weight="600">One page turn</text>
+  <g font-size="12.5">
+    <rect x="40" y="498" width="70" height="40" rx="8" fill="#7ee787" fill-opacity="0.85"/>
+    <text x="75" y="523" fill="#0b0f14" font-weight="600" text-anchor="middle">touch</text>
+    <rect x="114" y="498" width="110" height="40" rx="8" fill="#7ee787" fill-opacity="0.45"/>
+    <text x="169" y="523" fill="#e6edf3" text-anchor="middle">to the server</text>
+    <rect x="228" y="498" width="300" height="40" rx="8" fill="#2ea043" fill-opacity="0.55"/>
+    <text x="378" y="523" fill="#e6edf3" text-anchor="middle">Android turns the page</text>
+    <rect x="532" y="498" width="140" height="40" rx="8" fill="#388bfd" fill-opacity="0.45"/>
+    <text x="602" y="523" fill="#e6edf3" text-anchor="middle">still for 180 ms</text>
+    <rect x="676" y="498" width="120" height="40" rx="8" fill="#388bfd" fill-opacity="0.65"/>
+    <text x="736" y="523" fill="#e6edf3" text-anchor="middle">diff → PNG</text>
+    <rect x="800" y="498" width="110" height="40" rx="8" fill="#79c0ff" fill-opacity="0.45"/>
+    <text x="855" y="523" fill="#e6edf3" text-anchor="middle">to the Kobo</text>
+    <rect x="914" y="498" width="246" height="40" rx="8" fill="#e6edf3" fill-opacity="0.85"/>
+    <text x="1037" y="523" fill="#0b0f14" font-weight="600" text-anchor="middle">e-ink refresh</text>
+  </g>
+</svg>
